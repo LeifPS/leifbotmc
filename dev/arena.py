@@ -40,6 +40,7 @@ def main():
         os.makedirs(os.path.dirname(f'{d}/{f}'), exist_ok=True); shutil.copy(f'{HERE}/{t}', f'{d}/{f}')
     opp['setup'] = ['gamerule spawn_mobs false', 'gamerule natural_health_regeneration false', 'gamerule advance_time false', 'gamerule advance_weather false'] + opp.get('setup', [])
     opp.update(label=name, fights=fights, arenas=opp.get("arenas", arenas), out=d + '/results.csv')
+    if os.environ.get('DELAY'): opp['delay'] = int(os.environ['DELAY']); opp['noise'] = float(os.environ['NOISE'])
     if os.environ.get('CONTROL'): opp['control'] = True
     if len(sys.argv) > 4: opp['tunings'] = json.load(open(sys.argv[4]))
     json.dump(opp, open(d + '/arena.json', 'w'))

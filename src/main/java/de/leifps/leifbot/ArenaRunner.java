@@ -34,6 +34,9 @@ final class ArenaRunner {
 		String name;
 		/** true: statt eines fremden Bots kämpft LeifBot gegen einen zweiten LeifBot. */
 		boolean mirror;
+		/** Spielstufe von LeifBot; Standard ist „stark“. */
+		int delay = 0;
+		float noise = 0.6F;
 		/** true: Kontrolltest, der fremde Bot kämpft gegen sich selbst. */
 		boolean control;
 		/** true: Der Gegner lässt sich nicht umrüsten, also bekommt LeifBot genau seine Ausrüstung. */
@@ -216,7 +219,7 @@ final class ArenaRunner {
 				Tuning t = new Tuning();
 				cfg.tunings.get(a.tuning).forEach(t::set);
 				if (cfg.control) { swap(a); run(s, cfg.fight, a); swap(a); }
-				else { a.leif.brain.use(t); a.leif.brain.fight(a.foe); }
+				else { a.leif.brain.reactionDelay = cfg.delay; a.leif.brain.aimNoise = cfg.noise; a.leif.brain.use(t); a.leif.brain.fight(a.foe); }
 				if (cfg.mirror) ((LeifBotPlayer) a.foe).brain.fight(a.bot);
 				else run(s, cfg.fight, a);
 				a.botHp = a.foeHp = 20;

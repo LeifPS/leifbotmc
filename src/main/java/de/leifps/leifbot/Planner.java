@@ -18,6 +18,9 @@ public final class Planner {
 	private boolean hasLast;
 	public int dir = DuelSim.F, mode = DuelSim.HIT_CRIT;
 	public boolean jump;
+	/** 0 = normal, 1 = lange kein Treffer mehr: dann zählt eigener Schaden kaum und Abstand halten lohnt sich nicht. */
+	public double impatience;
+	private double fear, ideal, distW;
 	public double damage = 7, armor = 20, tough = 8;
 
 	public Planner(Tuning t) { this.t = t; }
@@ -39,6 +42,9 @@ public final class Planner {
 
 	public void plan(Body me, Body foe, double myHp, double foeHp) {
 		observe(me, foe);
+		fear = t.fear * (1 - 0.8 * impatience);
+		ideal = t.idealDist - 1.2 * impatience;
+		distW = t.distWeight * (1 + 2 * impatience);
 		int m1 = 0;
 		for (int i = 1; i < FOE.length; i++) if (err[i] < err[m1]) m1 = i;
 		int m2 = m1 == 0 ? 1 : 0;
@@ -75,7 +81,7 @@ public final class Planner {
 			if (DuelSim.wantsHit(b, a, model[2], 3.0, 12)) DuelSim.hit(b, a, damage, armor, tough);
 			double dist = Math.abs(a.x - b.x) + Math.abs(a.z - b.z);
 			DuelSim.move(b, a, DuelSim.inputFor(b, model[0], model[2], 12), model[1] == 1 && dist < 5);
-			val += w * ((b.taken - tb) - t.fear * (a.taken - ta));
+			val += w * ((b.taken - tb) - fear * (a.taken - ta));
 			tb = b.taken;
 			ta = a.taken;
 			if (tb >= foeHp) return val + w * 5;
@@ -84,6 +90,6 @@ public final class Planner {
 		}
 		double dx = a.x - b.x, dz = a.z - b.z;
 		double dist = Math.sqrt(dx * dx + dz * dz);
-		return val + t.charge * (Math.min(a.cool, 12) - Math.min(b.cool, 12)) / 12.0 - t.distWeight * Math.abs(dist - t.idealDist);
+		return val + t.charge * (Math.min(a.cool, 12) - Math.min(b.cool, 12)) / 12.0 - distW * Math.abs(dist - ideal);
 	}
 }

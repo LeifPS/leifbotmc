@@ -10,7 +10,7 @@ public final class Tuning implements Cloneable {
 	public double distWeight = 0.25;
 	public double idealDist = 2.9;
 	public int horizon = 16;
-	public int split = 5;
+	public int split = 3;
 	public int minCool = 12;
 	/** Etwas unter 3.0, damit Rundungsfehler nicht zu Luftschlägen führen. */
 	public double reach = 2.97;

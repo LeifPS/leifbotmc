@@ -31,7 +31,9 @@ public final class Brain {
 	private final Body me = new Body(), foe = new Body();
 	private final Body[] history = new Body[16];
 	private int seen;
-	private int jumpDelay;
+	/** Ticks seit dem letzten Treffer von einer der beiden Seiten. */
+	private int quiet;
+	private float lastHealth;
 	public int hits, crits, swings;
 
 	Brain(LeifBotPlayer bot) {
@@ -48,6 +50,7 @@ public final class Brain {
 		foePos = null;
 		seen = 0;
 		foeCool = 20;
+		quiet = 0;
 		planner = new Planner(tuning);
 	}
 
@@ -62,7 +65,9 @@ public final class Brain {
 	}
 
 	void tick() {
-		if (jumpDelay > 0) jumpDelay--;
+		quiet++;
+		if (bot.getHealth() < lastHealth) quiet = 0;
+		lastHealth = bot.getHealth();
 		if (target != null && (!target.isAlive() || target.isRemoved() || target.level() != bot.level())) target = null;
 		if (target == null) {
 			input(DuelSim.NONE, false);
@@ -89,6 +94,7 @@ public final class Brain {
 			me.vx = bot.getDeltaMovement().x; me.vz = bot.getDeltaMovement().z;
 			me.sprint = bot.isSprinting(); me.cool = bot.attackCharge();
 			foe.invul = foeInvul;
+			planner.impatience = Mth.clamp((quiet - 60) / 100.0, 0, 1);
 			planner.plan(me, foe, bot.getHealth(), target.getHealth());
 			int d = DuelSim.inputFor(me, planner.dir, planner.mode, tuning.minCool);
 			input(d, planner.jump || bot.horizontalCollision && bot.onGround());
@@ -151,6 +157,6 @@ public final class Brain {
 		float before = target.getHealth();
 		bot.attack(target);
 		bot.swing(InteractionHand.MAIN_HAND);
-		if (target.getHealth() < before) { hits++; if (crit) crits++; foeInvul = 20; }
+		if (target.getHealth() < before) { hits++; if (crit) crits++; foeInvul = 20; quiet = 0; }
 	}
 }
