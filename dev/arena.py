@@ -17,7 +17,7 @@ def main():
     name = sys.argv[1]; fights = int(sys.argv[2]) if len(sys.argv) > 2 else 40
     arenas = int(sys.argv[3]) if len(sys.argv) > 3 else 16
     opp = json.load(open(f'{HERE}/opponents.json'))[name]
-    base, java, jar = BASE, JAVA, HERE + '/../build/libs/leifbot-1.0.0.jar'
+    base, java, jar = BASE, JAVA, HERE + '/../build/libs/leifbot-1.1.jar'
     if opp.pop('mc', '26.2') == '1.21.11':
         base = os.environ.get('LEIFBOT_BASE121', '/home/claude/arena121'); jar = os.environ.get('LEIFBOT_JAR121', '/home/claude/lb121/build/libs/leifbot-mc1.21.11-1.0.0.jar')
     tag = os.environ.get('TAG', name)
