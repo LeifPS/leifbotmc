@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "leifbot",
+  "version": "${version}",
+  "name": "LeifBot",
+  "description": "PvP-Bot für Schwert-Duelle, der sich an die normalen Spielerregeln hält.",
+  "authors": ["Leif Schmale"],
+  "contact": { "sources": "https://github.com/LeifPS/leifbotmc" },
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": { "main": ["de.leifps.leifbot.LeifBotMod"] },
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
+}

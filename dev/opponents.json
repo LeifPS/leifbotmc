@@ -1,0 +1,148 @@
+{
+  "mirror": {
+    "mirror": true
+  },
+  "vexbot": {
+    "mods": [
+      "/home/claude/arena/mods/vexbot-3.4.12+mc26.2.jar"
+    ],
+    "setup": [
+      "vexbot settings stats off",
+      "vexbot settings leavewhenempty off",
+      "vexbot difficulty preset perfect",
+      "vexbot difficulty list"
+    ],
+    "spawn": [
+      "vexbot spawn {n} {x} {y} {z}"
+    ],
+    "fight": [
+      "vexbot attack {t} {n}"
+    ],
+    "cleanup": [
+      "vexbot kill {n}"
+    ]
+  },
+  "pvpbotr": {
+    "mods": [
+      "PvpBot-Fabric-4.0.1-26.2.jar"
+    ],
+    "files": {
+      "config/pvpbot/config.yml": "pvpbotr-config.yml"
+    },
+    "settle": 80,
+    "setup": [
+      "pvpbot difficulty preset perfect",
+      "pvpbot settings ping-millis 0",
+      "pvpbot settings reaction-ticks 0",
+      "pvpbot settings auto-target false",
+      "pvpbot difficulty"
+    ],
+    "spawn": [
+      "pvpbot spawn {n}"
+    ],
+    "fight": [
+      "pvpbot attack {n} {t}"
+    ],
+    "cleanup": [
+      "pvpbot remove {n}"
+    ]
+  },
+  "carpetpvp": {
+    "mods": [
+      "carpet-pvp-26.2-19.jar"
+    ],
+    "settle": 60,
+    "spawn": [
+      "player {n} spawn at {x} {y} {z}"
+    ],
+    "fight": [
+      "bot option {n} difficulty expert",
+      "player {n} ai autoTarget true",
+      "player {n} ai combat true"
+    ],
+    "cleanup": [
+      "player {n} kill"
+    ]
+  },
+  "smpbot": {
+    "mods": [
+      "fabric-carpet-26.2+v260616.jar"
+    ],
+    "datapacks": [
+      "SMP PvP Bot 1.2.zip"
+    ],
+    "settle": 60,
+    "setup": [
+      "data modify storage pvpbot:name type set value \"skilled\""
+    ],
+    "spawn": [
+      "execute positioned {x} -59 {z} run summon marker ~ ~ ~ {Tags:[\"{n}\",\"custom_bot\"],data:{team:\"rot\",kit:\"basic_diamond\",type:\"skilled\"}}",
+      "player {n} spawn at {x} {y} {z} facing 0 0 in minecraft:overworld in survival"
+    ],
+    "cleanup": [
+      "player {n} kill"
+    ]
+  },
+  "wraith": {
+    "mods": [
+      "Wraitharmy_v-1.1_mc-26.2.jar"
+    ],
+    "mob": true,
+    "setup": [
+      "leifbot spawn Helfer 0 -60 30",
+      "gamemode spectator Helfer"
+    ],
+    "arenas": 1,
+    "spawn": [
+      "execute as Helfer positioned {x} {y} {z} run solo spawn 1 {n} nethpot diamond line"
+    ],
+    "fight": [
+      "execute as Helfer at Helfer run solo attack {t}"
+    ],
+    "copyGear": true
+  },
+  "pvpbot": {
+    "mc": "1.21.11",
+    "mods": [
+      "PVP_bot-0.0.16.jar",
+      "herobot-1.21.11-1.4.3+v260315.jar"
+    ],
+    "settle": 60,
+    "spawn": [
+      "execute positioned {x} {y} {z} run pvpbot spawn {n}"
+    ],
+    "fight": [
+      "pvpbot bot-management attack {n} {t}"
+    ],
+    "cleanup": [
+      "pvpbot remove {n}"
+    ]
+  },
+  "superpvpbot": {
+    "mc": "1.21.11",
+    "mods": [
+      "pvp-bot-4.0.1.jar",
+      "fabric-carpet-1.21.11-1.4.194+v251223.jar"
+    ],
+    "settle": 60,
+    "name": "pvp-bot",
+    "arenas": 1,
+    "setup": [
+      "pvpbot difficulty hard",
+      "leifbot spawn Helfer 0 -60 30",
+      "gamemode spectator Helfer",
+      "execute as Helfer at Helfer run pvpbot netherite spawn"
+    ],
+    "spawn": [
+      "player pvp-bot kill",
+      "execute as Helfer positioned {x} {y} {z} run pvpbot netherite spawn"
+    ],
+    "fight": [
+      "pvp-target {t}"
+    ],
+    "cleanup": [
+      "player pvp-bot kill"
+    ],
+    "mustMove": true
+  }
+}
