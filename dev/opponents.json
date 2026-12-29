@@ -81,6 +81,9 @@
     ],
     "cleanup": [
       "player {n} kill"
+    ],
+    "fight": [
+      "scoreboard players set {n} attack.cooldown 13"
     ]
   },
   "wraith": {
